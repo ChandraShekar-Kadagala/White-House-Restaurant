@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "power3.out"
     }, "-=1.2");
 
-    // 2. Navbar Scroll Effect
+    // 2. Navbar Scroll Effect & Mobile Menu
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -81,6 +81,22 @@ document.addEventListener("DOMContentLoaded", () => {
             navbar.classList.remove('scrolled');
         }
     });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
 
     // 3. Hero Parallax
     gsap.to(".hero-img", {

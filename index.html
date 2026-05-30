@@ -9,7 +9,10 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/logo/logo.png" as="image">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -32,22 +35,25 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="logo-link">
-                <!-- Using a text logo fallback in case the image is white and invisible -->
+            <a href="#" class="logo">
                 <div class="logo-wrapper">
                     <img src="assets/logo/logo.png" alt="White House Logo" class="nav-logo">
                 </div>
             </a>
-            <div class="nav-links">
-                <a href="#experience" class="magnetic-btn" data-strength="20">Experience</a>
-                <a href="#theatre" class="magnetic-btn" data-strength="20">Private Theatre</a>
-                <a href="#menu" class="magnetic-btn" data-strength="20">Menu</a>
-                <a href="#celebrations" class="magnetic-btn" data-strength="20">Celebrations</a>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuBtn">
+                <i class="fas fa-ellipsis-v"></i>
             </div>
-            <div class="nav-actions">
-                <a href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF4Y241djQ1NRgBOgMI8A0%3D&hl=en-IN&gl=in&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&gei=5EgaavX-LOzQwcsPp9XPsQw&ei=5EgaavX-LOzQwcsPp9XPsQw&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp" target="_blank" class="btn-outline magnetic-btn" data-strength="40">Order on Zomato</a>
-                <a href="#contact" class="btn-primary magnetic-btn" data-strength="40">Reserve</a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#experience">Experience</a>
+                <a href="#menu">Menu</a>
+                <a href="#celebrations">Celebrations</a>
+                <a href="#contact">Contact</a>
+                <a href="#reserve" class="btn-primary mobile-only-btn" style="display: none;">Reserve Your Experience</a>
             </div>
+            
+            <a href="#reserve" class="btn-primary desktop-reserve">Reserve</a>
         </div>
     </nav>
 
@@ -419,6 +425,7 @@
                         </div>
                     </div>
                     <div class="contact-form reveal-up">
+                        <div id="reserve" style="position: absolute; top: -100px;"></div>
                         <h3 style="color: white; margin-bottom: 25px; font-family: var(--font-heading); font-size: 2.2rem; font-weight: 400; letter-spacing: 1px;">Reserve Your Experience</h3>
                         
                         <div class="vip-booking-container">
@@ -554,8 +561,8 @@
 
     <!-- Mobile Sticky Action Bar -->
     <div class="mobile-actions">
-        <a href="#contact" class="btn-primary">Reserve</a>
-        <a href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF4Y241djQ1NRgBOgMI8A0%3D&hl=en-IN&gl=in&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&gei=5EgaavX-LOzQwcsPp9XPsQw&ei=5EgaavX-LOzQwcsPp9XPsQw&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp" target="_blank" class="btn-outline-dark" style="background: white;">Zomato</a>
+        <a href="#reserve" class="btn-primary" style="flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; letter-spacing: 1px;">RESERVE</a>
+        <a href="https://www.zomato.com/guntur/white-house-restaurant-mangalagiri-mangalagiri-locality/order" target="_blank" class="btn-outline" style="flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; letter-spacing: 1px;">ZOMATO</a>
     </div>
 
     <!-- Scripts -->
