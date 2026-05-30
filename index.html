@@ -35,22 +35,30 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="logo">
+            <a href="#" class="logo" style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
                 <div class="logo-wrapper">
                     <img src="assets/logo/logo.png" alt="White House Logo" class="nav-logo">
                 </div>
+                <span class="header-brand-name" style="color: white; font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 2px; font-weight: 600; text-transform: uppercase;">White House</span>
             </a>
             
             <div class="mobile-menu-toggle" id="mobileMenuBtn">
-                <i class="fas fa-ellipsis-v"></i>
+                <i class="fas fa-bars"></i>
             </div>
 
             <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
                 <a href="#experience">Experience</a>
+                <a href="#theatre">Private Theatre</a>
                 <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
                 <a href="#celebrations">Celebrations</a>
                 <a href="#contact">Contact</a>
-                <a href="#reserve" class="btn-primary mobile-only-btn" style="display: none;">Reserve Your Experience</a>
+                
+                <!-- Mobile only links -->
+                <a href="https://instagram.com" target="_blank" class="mobile-only-link"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://wa.me/919491129899" target="_blank" class="mobile-only-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="#reserve" class="btn-primary mobile-only-btn" style="display: none;">Reserve Table</a>
             </div>
             
             <a href="#reserve" class="btn-primary desktop-reserve">Reserve</a>
@@ -87,9 +95,9 @@
                         <span>Private Celebrations</span>
                     </div>
                     
-                    <div class="hero-buttons reveal-up" style="margin-top: 40px;">
-                        <a href="#reserve" class="btn-primary magnetic-btn" data-strength="30">Reserve VIP</a>
-                        <a href="#menu" class="btn-outline magnetic-btn" data-strength="30">View Menu</a>
+                    <div class="hero-buttons" style="animation: slideUpFade 1.2s cubic-bezier(0.165, 0.84, 0.44, 1) 1.5s backwards; margin-top: 40px; margin-bottom: 20px;">
+                        <a href="#reserve" class="btn-primary">Reserve</a>
+                        <a href="https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTF4Y241djQ1NRgBOgMI8A0%3D&hl=en-IN&gl=in&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&gei=5EgaavX-LOzQwcsPp9XPsQw&ei=5EgaavX-LOzQwcsPp9XPsQw&fo_s=OA&opi=79508299&orderType=1&ebb=1&cs=0&foub=mcpp" target="_blank" class="btn-outline">Zomato</a>
                     </div>
                 </div>
                 
@@ -170,8 +178,8 @@
                 </div>
             </section>
 
-            <!-- Section 07: Ambiance -->
-            <section class="section ambiance" id="ambiance">
+            <!-- Section 07: Gallery -->
+            <section class="section ambiance" id="gallery">
                 <div class="section-header text-center reveal-up">
                     <p class="subtitle">Ambiance Experience</p>
                     <h2 class="title">Luxury Interiors</h2>
