@@ -302,13 +302,82 @@ h1, h2, h3, h4 {
     color: var(--white);
     max-width: 1000px;
     padding: 0 20px;
-    margin-top: 60px;
+    margin-top: 15px; /* Reduced to fit new header elements */
+}
+
+/* New Hero Brand Area */
+.hero-brand-area {
+    margin-bottom: 20px;
+}
+.hero-logo-container {
+    width: 100px;
+    height: 100px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(0,0,0,0.1);
+    padding: 10px;
+}
+.hero-logo-container .hero-center-logo {
+    height: 85%;
+    width: auto;
+    object-fit: contain;
+    margin: 0;
+}
+.hero-brand-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+.hero-brand-subtitle {
+    font-family: var(--font-sub);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange-accent);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* New Hero Trust Bar */
+.hero-trust-bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.trust-badge {
+    font-family: var(--font-sub);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.trust-badge:not(:last-child)::after {
+    content: '|';
+    margin-left: 10px;
+    color: rgba(255,255,255,0.3);
 }
 
 .cinema-title {
-    font-size: clamp(3.5rem, 8vw, 6rem);
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 15px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -321,9 +390,9 @@ h1, h2, h3, h4 {
 
 .cinema-desc {
     font-family: var(--font-heading);
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
     opacity: 0.95;
-    margin: 0 auto 30px auto;
+    margin: 0 auto 20px auto;
     line-height: 1.5;
     font-style: italic;
     color: #E2E8F0;
@@ -369,16 +438,12 @@ h1, h2, h3, h4 {
     gap: 20px;
     justify-content: center;
 }
-.scroll-indicator {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+.scroll-indicator-inline {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    margin-bottom: 24px;
     color: rgba(255, 255, 255, 0.7);
     font-family: var(--font-sub);
     font-size: 0.75rem;
@@ -1052,9 +1117,28 @@ h1, h2, h3, h4 {
     .cinema-bg {
         background: radial-gradient(circle at 50% 50%, #1A3E75 0%, #071936 60%, #000000 100%);
     }
-    .hero-content { margin-top: 180px; } /* Push text down to make room for new header */
-    .cinema-title { font-size: clamp(2.5rem, 12vw, 4rem); margin-bottom: 15px; }
-    .cinema-desc { font-size: clamp(1.2rem, 5vw, 1.5rem); padding: 0 10px; margin-bottom: 25px; }
+    
+    /* Mobile Hero Scaling to fit everything above fold */
+    .hero-content { 
+        margin-top: 100px; /* Space for navbar */
+        padding-bottom: 80px; /* Space for bottom bar */
+    }
+    .hero-brand-area { margin-bottom: 15px; }
+    .hero-logo-container { width: 70px; height: 70px; margin-bottom: 10px; }
+    .hero-brand-title { font-size: 1.5rem; letter-spacing: 2px; }
+    .hero-brand-subtitle { font-size: 0.65rem; letter-spacing: 2px; margin-bottom: 0; }
+    
+    .hero-trust-bar { 
+        padding: 8px 15px; 
+        margin-bottom: 20px; 
+        gap: 6px;
+    }
+    .trust-badge { font-size: 0.65rem; }
+    .trust-badge:not(:last-child)::after { margin-left: 6px; }
+    
+    .cinema-title { font-size: clamp(2.5rem, 10vw, 3.5rem); margin-bottom: 15px; }
+    .cinema-desc { font-size: clamp(1.1rem, 4.5vw, 1.3rem); padding: 0 10px; margin-bottom: 20px; }
+    .cinema-features { font-size: 0.7rem; gap: 8px; margin-bottom: 25px; }
     
     .section { padding: 60px 5%; }
     .insta-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1117,10 +1201,35 @@ h1, h2, h3, h4 {
         width: 100%;
     }
     .mobile-only-btn { display: inline-block !important; width: 100%; margin-top: 10px; padding: 15px; }
-    
-    .hero-content { margin-top: 70px; }
-    .hero-buttons { display: none; } /* Hide hero buttons on mobile since we have bottom bar */
-    
+    .hero-buttons { 
+        display: flex; 
+        flex-direction: row; 
+        justify-content: center;
+        gap: 12px; 
+        padding: 0;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .hero-buttons a { 
+        flex: 1; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px 10px;
+        height: 50px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
     .mobile-actions {
         display: flex;
         position: fixed;
